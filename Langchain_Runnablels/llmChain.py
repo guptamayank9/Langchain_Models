@@ -12,11 +12,14 @@ prompt = PromptTemplate(
     template = 'Suggest a catchy blog title about {topic}',
 )
 
-#create  an llmchain
+#create  an llmchain, here we use buildt in funcituim LLm chain
 chain = LLMChain(llm =llm, prompt = prompt)
 
-#run the chains with a specific topic
 
+##isme na hi hum format , or na hi predict ko call kiya iseme manually run ko call kiya 
+#topic bta diay or behnd the scene automate propmt generate kiya or plt kara result diya 
+
+#run the chains with a specific topic
 topic = input('Enter a topic')
 output = chain.run(topic)
 
