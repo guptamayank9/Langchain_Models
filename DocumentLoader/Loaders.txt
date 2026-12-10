@@ -1,0 +1,60 @@
+Learn about loaders
+1. text loader==> only load .txt files
+from langchain_community.document_loaders import TextLoader
+ #import here domt loader
+
+
+#load krna, text me ,file load,and kaun saencoding form
+#  kar rha hai special char,nhi bhi kar skte hai
+loader =TextLoader('DocumentLoader/cricket.txt')
+#load funct , this load the document now
+docs = loader.load()
+
+print(docs)
+
+
+//ab isko llm ko bhjenge
+
+2. PyPDF loader ,to load PyPDF
+pip install pypdf  insatll this library
+
+
+3. Directory loader , to load folder s of files of pdf 
+
+="*.pdf"# , measn all pdf files le aao
+
+LazyLoad , pdf ko gnerator of docs me kr t=deta haihar 
+har ek pdf proecsss hota hai phle fir run ho ke 1 baar me fir close ho jaat hai
+
+
+5. WebBaseLoadder==> for static website webpages, or newws site use this ,(mostly static page)
+if there is js most use SelenumLoader
+from langchain_community.document_loaders import PyPDFLoader,DirectoryLoader,WebBaseLoader
+ #import here domt loader
+
+
+url = 'https://www.geeksforgeeks.org/devops/apache-hive/'
+
+loader = WebBaseLoader(url)
+
+
+docs = loader.load()
+
+print(len(docs))
+print(docs[0].page_content)
+
+
+6. CSV Loader==> to laod csv files in the files
+from langchain_community.document_loaders import PyPDFLoader,DirectoryLoader,WebBaseLoader,CSVLoader
+ #import here domt loader
+loader = CSVLoader(file_path='Socila.csv')
+
+
+docs = loader.load()
+
+#har row ke liye alag doceumtn bnate ehai
+#also use lazy loading
+print(len(docs))
+
+#ek row ka print
+print(docs[0])

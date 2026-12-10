@@ -1,0 +1,67 @@
+pip install langchain-core
+isntall for lanrunnable
+1. runnable sequence isko dek hrhre hai don prompt and llm ko connect kr skte hai
+| ==> this also called LECL(langchain expression language)
+report_gen_chain = prompt1 | model | parser  #RunnableSequence(prompt1, model, parser), | ,
+#pipe operator krke bhi use kree skte hai runable sequence ko
+
+2. Runnalbe Parallel Ai se tow kaam kra stke haiek tweeeeeet genereate
+and sdusra linkdn post ke sath , this is called runnable paraller
+
+
+3. runnable_passthrough
+jo dego whi outp detaga
+, jo input me doge whi output degea
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import PromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from dotenv import load_dotenv
+from langchain_core.runnables import RunnableSequence,RunnableParallel,RunnablePassthrough
+
+load_dotenv()
+
+
+passthrough = RunnablePassthrough()
+
+print(passthrough.invoke({'name','mayank'}))
+
+asies toh ye output me {'name','mayank'} , ye output hai
+
+
+#4. RunnableLambda ==> jo ek python func ko runnabale bna deeta hai and use chain ki help se use
+kr  skte hai
+ex--> ek jo ke se joke genreate and pareallel me runnable lambda se usek
+#number of worrds kreng e find func se
+
+from langchain_openai import ChatOpenAI
+from langchain_groq import ChatGroq
+from langchain_core.prompts import PromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from dotenv import load_dotenv
+from langchain_core.runnables import RunnableSequence,RunnableParallel,RunnablePassthrough,RunnableLambda
+
+load_dotenv()
+
+
+#func crate that count words
+
+def word_counter(text):
+    return len(text.split())
+
+runnable_word_counter = RunnableLambda(word_counter)
+
+
+result = runnable_word_counter.invoke("Hi there how are You")
+
+print(result)
+
+#5. runnaableLamda , conditoon me chlat ahai
+ if else , elif wgra me 
+ jb user ko kisi cond ke base me bhjan ho tob jaise ,agr user ne 
+ ek report maangi wo 500 words sej yda hui toh summarize kro
+ nhi toh as it is print krwa do
+Thsi is syntax of runnable branch
+ branch_chain = RunnableBranch(
+    (condition, runnable ),
+    defaulta agr nhi hua toh
+)
