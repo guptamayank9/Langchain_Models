@@ -1,0 +1,31 @@
+TExt Splitters ==> python -m pip install langchain-text-splitters install this
+1. Length based ==> chunks me divie krta hai characters ko
+
+from langchain_text_splitters import CharacterTextSplitter
+
+
+text = """ encoding='utf-8' kyun: Windows pe default encoding aksar cp1252 hoti hai, jisse Hindi ya special characters wali file pe UnicodeDecodeError aa sakta hai. utf-8 dene se ye problem nahi aati, to aapne sahi kiya.
+
+Aage ka step: ye docs aage RecursiveCharacterTextSplitter se chhote chunks mein todte hain, phir embeddings aur vector store mein daalte hain. RAG ka ye pehla step hai (aapka RAG Chat App bhi isi flow pe bana hai)."""
+
+
+#splitter obj
+
+splitter = CharacterTextSplitter(
+    chunk_size=10,
+    chunk_overlap=0,
+    separator=''
+)
+
+result = splitter.split_text(text)
+
+
+print(result)
+3. RecursiveCharacterTextSplitter ==> most useful classes ke ke inherit krek classify krta hai ye 
+
+
+
+
+
+4. Sematnitc based==>
+python -m pip install langchain-experimental
