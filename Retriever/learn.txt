@@ -1,0 +1,2 @@
+python -m pip install langchain-chroma langchain-huggingface sentence-transformers
+for vetcor sktooer
